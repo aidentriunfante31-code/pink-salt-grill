@@ -602,7 +602,7 @@ html.lenis, html.lenis body { height: auto; }
 .wm-xl .wm-l { display: inline-block; }
 .wm-xl .wm-3 { display: block; margin-left: 0.9em; }
 .hero-copy { gap: 26px; }
-.hero-frame { rotate: -4deg; z-index: 3; max-width: 520px; margin-left: -7vw; box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8); }
+.hero-frame { rotate: -4deg; z-index: 3; max-width: 500px; margin-left: -1.5vw; box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8); }
 .hero-frame::before { /* a warm pool of lamp light on the wall behind the frame */
   content: ""; position: absolute; inset: -18%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgba(240, 168, 90, 0.22), transparent 70%);
