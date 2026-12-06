@@ -17,7 +17,9 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="../assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../styles.css?v=4f2af2ec">
+<script>try{if(sessionStorage.getItem("psg-pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-arrive")}catch(e){}</script>
+<link rel="stylesheet" href="../assets/btn.css?v=f73f3931">
+<link rel="stylesheet" href="../styles.css?v=abd6490e">
 </head>
 <body class="page-sub page-menu">
 <svg class="sprite" aria-hidden="true" focusable="false">
@@ -42,11 +44,13 @@
     <a href="../visit/" data-anchor="#visit">Visit &amp; hours</a>
   </nav>
   <a class="jam" href="https://jamblossoms.com/collections" rel="noopener" target="_blank"><svg class="jam-ic" aria-hidden="true"><use href="#i-blossom"/></svg><span>Jam Blossoms<span class="jam-s"> bakeshop</span></span></a>
-  <a class="btn btn-call btn-sm" href="tel:+16612603502" aria-label="Call (661) 260-3502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(661) 260-3502</span></a>
+  <a class="btn btn-call btn-sm" data-no-ico href="tel:+16612603502" aria-label="Call (661) 260-3502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(661) 260-3502</span></a>
 </header>
 <main id="main">
 <section class="menu" id="menu" aria-labelledby="menu-h">
+  <figure class="frame mh-frame" aria-hidden="true"><img src="../assets/img/plate/31.webp" width="640" height="640" alt="" loading="eager"></figure>
   <div class="page-head"><h1 id="menu-h">The menu</h1><p class="lead">All 37 numbered dishes, with the same numbers and prices as the menu in the restaurant. Prices can change, so call <a href="tel:+16612603502">(661) 260-3502</a> if you're planning around one.</p>
+    <p class="plan"><a href="../#table">Plan a takeout table with photos and a running total</a></p>
     <p class="legend"><span><svg class="st" aria-hidden="true"><use href="#i-star"/></svg> Best seller</span><span><abbr class="tag" title="Vegetarian">V</abbr> Vegetarian</span><span><abbr class="tag" title="Gluten free">GF</abbr> Gluten free</span></p>
   </div>
   <nav class="chips" aria-label="Menu sections"><a href="#m-starters">Starters</a><a href="#m-soups">Soups</a><a href="#m-vegetables">Vegetables</a><a href="#m-seafood">Seafood</a><a href="#m-chef">Chef Specials</a><a href="#m-meats">Pork, Chicken &amp; Beef</a><a href="#m-staples">Filipino Staples</a><a href="#m-noodles">Noodles</a><a href="#m-lunch">Lunch specials</a><a href="#m-breakfast">Weekend breakfast</a><a href="#m-more">Rice, dessert &amp; drinks</a></nav>
@@ -81,6 +85,11 @@
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
   <a href="../menu/" data-anchor="#menu">Menu</a>
 </nav>
-<script src="../app.js?v=7ea94180" defer></script>
+<div class="pt" aria-hidden="true"><p class="pt-mark">Pink <span>Salt.</span> Grill</p></div>
+<script src="../assets/vendor/gsap.min.js" defer></script>
+<script src="../assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="../assets/vendor/lenis.min.js" defer></script>
+<script src="../assets/btn.js?v=56a833df" defer></script>
+<script src="../app.js?v=426f263c" defer></script>
 </body>
 </html>

@@ -17,7 +17,9 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/young-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="styles.css?v=4f2af2ec">
+<script>try{if(sessionStorage.getItem("psg-pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-arrive")}catch(e){}</script>
+<link rel="stylesheet" href="assets/btn.css?v=f73f3931">
+<link rel="stylesheet" href="styles.css?v=abd6490e">
 <link rel="preload" as="image" href="assets/img/hero-malabon-1100.webp" imagesrcset="assets/img/hero-malabon-760.webp 760w, assets/img/hero-malabon-1100.webp 1100w" imagesizes="(max-width: 767px) 86vw, 40vw">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Pink Salt Grill Restaurant and Catering",
@@ -53,7 +55,7 @@
     <a href="visit/" data-anchor="#visit">Visit &amp; hours</a>
   </nav>
   <a class="jam" href="https://jamblossoms.com/collections" rel="noopener" target="_blank"><svg class="jam-ic" aria-hidden="true"><use href="#i-blossom"/></svg><span>Jam Blossoms<span class="jam-s"> bakeshop</span></span></a>
-  <a class="btn btn-call btn-sm" href="tel:+16612603502" aria-label="Call (661) 260-3502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(661) 260-3502</span></a>
+  <a class="btn btn-call btn-sm" data-no-ico href="tel:+16612603502" aria-label="Call (661) 260-3502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span>(661) 260-3502</span></a>
 </header>
 <main id="main">
   <section class="hero" data-dark aria-labelledby="h1">
@@ -63,12 +65,12 @@
       <span class="lamp l3"><svg><use href="#i-lamp"/></svg></span>
     </div>
     <div class="hero-copy">
-      <h1 id="h1" class="wordmark">Pink <span>Salt.</span> Grill</h1>
+      <h1 id="h1" class="wordmark wm-xl"><span class="wm-l wm-1">Pink</span> <span class="wm-l wm-2">Salt.</span> <span class="wm-l wm-3">Grill</span></h1>
       <p class="hero-sub">Filipino home cooking in Valencia. Family recipes, cooked when you order them.</p>
       <p class="status" data-status><span class="dot" aria-hidden="true"></span><span data-status-text>Open Tuesday to Sunday. Closed Mondays.</span></p>
       <div class="actions">
-        <a class="btn btn-call" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (661) 260-3502</a>
-        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
+        <a data-no-ico class="btn btn-call" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (661) 260-3502</a>
+        <a data-no-ico class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a>
       </div>
       <ul class="proof"><li><a href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="pf-src">Google</span><span class="rstars" style="--fill:94.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.7</span><span class="pf-c">242 reviews</span></a></li><li><a href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="pf-src">Yelp</span><span class="rstars" style="--fill:86.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.3</span><span class="pf-c">450 reviews</span></a></li></ul>
     </div>
@@ -94,10 +96,60 @@
           <p class="k-line">A pinch of pink salt. <em>It's in the name.</em></p>
           <p class="k-line">Then it all lands on the table, <em>family style.</em></p>
         </div>
-        <div class="k-cta"><a class="btn btn-call" href="menu/" data-anchor="#menu">See the menu<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="btn btn-ghost" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a></div>
+        <div class="k-cta"><a class="btn btn-call" data-glint href="menu/" data-anchor="#menu">See the menu</a><a data-no-ico class="btn btn-ghost" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a></div>
       </div>
     </div>
   </section>
+
+  <section class="serve" id="serve" data-dark aria-labelledby="serve-h">
+  <div class="sv-stage">
+    <div class="sv-wood" aria-hidden="true"></div>
+    <p class="sv-num" aria-hidden="true">07</p>
+    <div class="sv-plates" aria-hidden="true"><img class="sv-plate sv-side s1" src="assets/img/plate/31.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="sv-plate sv-side s2" src="assets/img/plate/34.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="sv-plate sv-side s3" src="assets/img/plate/22.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="sv-plate sv-side s4" src="assets/img/plate/33.webp" width="640" height="640" alt="" loading="lazy" decoding="async"><img class="sv-plate sv-side s5" src="assets/img/plate/20.webp" width="640" height="640" alt="" loading="lazy" decoding="async"></div>
+    <img class="sv-plate sv-main" src="assets/img/plate/7.webp" width="640" height="640" alt="Sisig on its sizzling plate, seen from above: pork, onions and a fried egg" loading="lazy" decoding="async">
+    <div class="sv-copy">
+      <p class="kick">No. 7 <svg class="st" aria-hidden="true"><use href="#i-star"/></svg>Best seller</p>
+      <h2 id="serve-h">Sisig, set down still <em>sizzling.</em></h2>
+      <p>Grilled and marinated pork served on a hot plate. <b>23.00</b></p>
+    </div>
+    <div class="sv-copy2">
+      <p class="sv-big">Then the rest of the <em>table.</em></p>
+      <p>Family style: everything in the middle, and everyone reaches.</p>
+      <a class="btn btn-call" data-glint href="#table">Set your own table</a>
+    </div>
+  </div>
+</section>
+
+  <section class="tbl" id="table" aria-labelledby="tbl-h">
+  <div class="tbl-head">
+    <p class="kick">Plan a takeout order</p>
+    <h2 id="tbl-h">Set the <em>table.</em></h2>
+    <p class="lead">Pick plates from the kitchen's own photos and we add up the menu prices, so you know the total before you call.</p>
+  </div>
+  <div class="tbl-wrap">
+    <div class="tbl-board">
+      <div class="tbl-top" aria-hidden="true"><p class="tbl-empty">Tap a dish and it lands here</p><p class="tbl-badge" data-badge></p></div>
+      <div class="tbl-sum">
+        <p class="tbl-status" role="status" aria-live="polite">The table is empty.</p>
+        <p class="tbl-total"><span>Menu total</span> <b data-total>0.00</b></p>
+        <ul class="tbl-items" data-items></ul>
+        <div class="actions"><a class="btn btn-call" data-glint data-no-ico href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call to order</a><button class="btn btn-ghost tbl-clear" data-no-ico type="button" disabled>Clear the table</button></div>
+        <p class="small">Prices from the restaurant's printed menu, before tax. They can change. This plans an order; it doesn't send one.</p>
+      </div>
+    </div>
+    <ol class="tbl-list"><li class="td" data-n="7" data-name="Sisig"><img class="td-img" src="assets/img/plate/7.webp" width="640" height="640" alt="Sisig, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 7<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></p><h3>Sisig</h3><p class="td-d">Grilled and marinated pork served on a hot plate.</p><p class="td-price" data-price="23.00">23.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Sisig to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="31" data-name="Adobo"><img class="td-img" src="assets/img/plate/31.webp" width="640" height="640" alt="Adobo, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 31<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></p><h3>Adobo</h3><p class="td-d">Braised and simmered in soy sauce, vinegar and garlic.</p><div class="td-opts" role="radiogroup" aria-label="Adobo: choose one"><label><input type="radio" name="o31" value="0" data-label="Pork" data-price="23.00" checked><span>Pork 23.00</span></label><label><input type="radio" name="o31" value="1" data-label="Chicken" data-price="19.00"><span>Chicken 19.00</span></label><label><input type="radio" name="o31" value="2" data-label="Mixed" data-price="24.00"><span>Mixed 24.00</span></label></div></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Adobo to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="34" data-name="Pancit Bihon"><img class="td-img" src="assets/img/plate/34.webp" width="640" height="640" alt="Pancit Bihon, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 34<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></p><h3>Pancit Bihon</h3><p class="td-d">Stir-fried rice noodles.</p><div class="td-opts" role="radiogroup" aria-label="Pancit Bihon: choose one"><label><input type="radio" name="o34" value="0" data-label="Chicken" data-price="18.00" checked><span>Chicken 18.00</span></label><label><input type="radio" name="o34" value="1" data-label="Shrimp" data-price="19.00"><span>Shrimp 19.00</span></label></div></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Pancit Bihon to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="22" data-name="Bagoong Fried Rice"><img class="td-img" src="assets/img/plate/22.webp" width="640" height="640" alt="Bagoong Fried Rice, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 22<svg class="st" aria-hidden="true"><use href="#i-star"/></svg></p><h3>Bagoong Fried Rice</h3><p class="td-d">Rice sautéed in shrimp paste with crispy pork, tomato and mangoes.</p><p class="td-price" data-price="22.00">22.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Bagoong Fried Rice to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="20" data-name="Crispy Pork Belly"><img class="td-img" src="assets/img/plate/20.webp" width="640" height="640" alt="Crispy Pork Belly, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 20</p><h3>Crispy Pork Belly <span class="fil">“Lechon Kawali”</span></h3><p class="td-d">Skin on and fried to a golden crisp.</p><p class="td-price" data-price="23.00">23.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Crispy Pork Belly to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="33" data-name="Oxtail Stew"><img class="td-img" src="assets/img/plate/33.webp" width="640" height="640" alt="Oxtail Stew, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 33</p><h3>Oxtail Stew <span class="fil">“Kare Kare”</span></h3><p class="td-d">Tender oxtail, tripe, bok choy, green beans, eggplant in peanut sauce.</p><p class="td-price" data-price="32.00">32.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Oxtail Stew to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="16" data-name="Milk Fish"><img class="td-img" src="assets/img/plate/16.webp" width="640" height="640" alt="Milk Fish, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 16</p><h3>Milk Fish <span class="fil">“Daing”</span></h3><p class="td-d">Fried, served with mango salsa.</p><p class="td-price" data-price="23.00">23.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Milk Fish to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="23" data-name="Crispy Pork Leg"><img class="td-img" src="assets/img/plate/23.webp" width="640" height="640" alt="Crispy Pork Leg, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 23</p><h3>Crispy Pork Leg <span class="fil">“Pata”</span></h3><p class="td-d">Deep fried, served with soy vinegar sauce.</p><div class="td-opts" role="radiogroup" aria-label="Crispy Pork Leg: choose one"><label><input type="radio" name="o23" value="0" data-label="M" data-price="27.00" checked><span>M 27.00</span></label><label><input type="radio" name="o23" value="1" data-label="L" data-price="31.00"><span>L 31.00</span></label><label><input type="radio" name="o23" value="2" data-label="XL" data-price="39.00"><span>XL 39.00</span></label></div></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Crispy Pork Leg to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="24" data-name="Fried Chicken"><img class="td-img" src="assets/img/plate/24.webp" width="640" height="640" alt="Fried Chicken, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 24</p><h3>Fried Chicken</h3><p class="td-d">Deep fried, served with banana ketchup.</p><div class="td-opts" role="radiogroup" aria-label="Fried Chicken: choose one"><label><input type="radio" name="o24" value="0" data-label="Half" data-price="13.00" checked><span>Half 13.00</span></label><label><input type="radio" name="o24" value="1" data-label="Whole" data-price="20.00"><span>Whole 20.00</span></label></div></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Fried Chicken to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="26" data-name="BBQ Pork Skewers"><img class="td-img" src="assets/img/plate/26.webp" width="640" height="640" alt="BBQ Pork Skewers, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 26</p><h3>BBQ Pork Skewers</h3><p class="td-d">Two skewers, marinated and glazed with bbq sauce.</p><p class="td-price" data-price="13.00">13.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add BBQ Pork Skewers to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="28" data-name="Pinakbet"><img class="td-img" src="assets/img/plate/28.webp" width="640" height="640" alt="Pinakbet, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 28</p><h3>Pinakbet</h3><p class="td-d">Veggies in shrimp sauce: okra, squash, green beans, eggplant, bitter melon.</p><p class="td-price" data-price="20.00">20.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Pinakbet to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="13" data-name="Eggplant Omelette"><img class="td-img" src="assets/img/plate/13.webp" width="640" height="640" alt="Eggplant Omelette, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 13</p><h3>Eggplant Omelette <span class="fil">“Tortang Talong”</span></h3><p class="td-d">Fire-roasted, cooked in eggs.</p><p class="td-price" data-price="19.00">19.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Eggplant Omelette to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="15" data-name="Bok Choy"><img class="td-img" src="assets/img/plate/15.webp" width="640" height="640" alt="Bok Choy, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 15</p><h3>Bok Choy</h3><p class="td-d">Soy-vinegar sauce, onions.</p><p class="td-price" data-price="17.00">17.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Bok Choy to the table</span><i aria-hidden="true"></i></button></li><li class="td" data-n="37" data-name="Filipino Spaghetti"><img class="td-img" src="assets/img/plate/37.webp" width="640" height="640" alt="Filipino Spaghetti, from above" loading="lazy" decoding="async"><div class="td-tx"><p class="td-no">No. 37</p><h3>Filipino Spaghetti</h3><p class="td-d">Sweet tomato sauce, hot dogs, parmesan, parsley.</p><p class="td-price" data-price="20.00">20.00</p></div><button class="td-add" type="button" aria-pressed="false"><span class="sr">Add Filipino Spaghetti to the table</span><i aria-hidden="true"></i></button></li></ol>
+  </div>
+</section>
+
+  <section class="voices" id="reviews" data-dark aria-labelledby="rev-hh2">
+  <div class="voices-head"><h2 id="rev-hh2">Ask around Valencia</h2><ul class="proof"><li><a href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="pf-src">Google</span><span class="rstars" style="--fill:94.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.7</span><span class="pf-c">242 reviews</span></a></li><li><a href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="pf-src">Yelp</span><span class="rstars" style="--fill:86.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.3</span><span class="pf-c">450 reviews</span></a></li></ul></div>
+  <figure class="pull">
+    <blockquote><p>Hands down best Philipino food I have ever had (as a non Philipino) and probably in my top 10 restaurants all time. Owners are so gracious and great to talk to, food came out fast, and the place was very clean. …</p></blockquote>
+    <figcaption>John C. <span>Google review, 9 months ago</span></figcaption>
+  </figure>
+  <div class="quotes"><figure class="q"><blockquote><p>We love their Pancit Malabon we keep coming back for this! We tried their Halo-Halo too and I personally love the ube ice cream on top and the milk they used. I just wanted it to be a little sweeter but that’s okay! Overall, we alwaya enjoy ordering here feels like home!</p></blockquote><figcaption>Miss K <span>Google review, a month ago</span></figcaption></figure><figure class="q"><blockquote><p>Wow, just wow. Titas make you welcome and food makes you feel at home. Going back for more! …</p></blockquote><figcaption>Mladen Micic <span>Google review, a month ago</span></figcaption></figure><figure class="q"><blockquote><p>The food is authentic and delicious, family style, and cooked to order. Some of the best I’ve had so far. Marlene was an excellent waitress as well, very hospitable and friendly.</p></blockquote><figcaption>Alexis Gomes <span>Google review, 3 months ago</span></figcaption></figure></div>
+  <div class="voices-foot"><div class="socials"><a class="social sc-insta" href="https://www.instagram.com/pinksaltgrill/" rel="noopener" target="_blank"><span class="sc-t">Follow @pinksaltgrill</span><span class="sc-logo" aria-hidden="true"><svg class="ic"><use href="#i-insta"/></svg></span></a><a class="social sc-yelp" href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="sc-t">450 reviews on Yelp</span><span class="sc-logo" aria-hidden="true"><svg><use href="#i-yelp"/></svg></span></a><a class="social sc-google" href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="sc-t">242 reviews on Google</span><span class="sc-logo" aria-hidden="true"><svg><use href="#i-google"/></svg></span></a></div><a class="more" href="reviews/">Read more reviews <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+</section>
 
   <section class="stars" id="stars" aria-labelledby="stars-h">
     <div class="sec-head">
@@ -108,16 +160,6 @@
     <p class="also">Also starred: Beef Brisket, Bagoong Fried Rice, Sinigang and Pancit Canton. <a href="menu/" data-anchor="#menu">See the whole menu</a></p>
   </section>
 
-  <section class="voices" id="reviews" aria-labelledby="rev-hh2">
-  <div class="voices-head"><h2 id="rev-hh2">Ask around Valencia</h2><ul class="proof"><li><a href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="pf-src">Google</span><span class="rstars" style="--fill:94.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.7</span><span class="pf-c">242 reviews</span></a></li><li><a href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="pf-src">Yelp</span><span class="rstars" style="--fill:86.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.3</span><span class="pf-c">450 reviews</span></a></li></ul></div>
-  <figure class="pull">
-    <blockquote><p>Hands down best Philipino food I have ever had (as a non Philipino) and probably in my top 10 restaurants all time. Owners are so gracious and great to talk to, food came out fast, and the place was very clean. …</p></blockquote>
-    <figcaption>John C. <span>Google review, 9 months ago</span></figcaption>
-  </figure>
-  <div class="quotes"><figure class="q"><blockquote><p>We love their Pancit Malabon we keep coming back for this! We tried their Halo-Halo too and I personally love the ube ice cream on top and the milk they used. I just wanted it to be a little sweeter but that’s okay! Overall, we alwaya enjoy ordering here feels like home!</p></blockquote><figcaption>Miss K <span>Google review, a month ago</span></figcaption></figure><figure class="q"><blockquote><p>Wow, just wow. Titas make you welcome and food makes you feel at home. Going back for more! …</p></blockquote><figcaption>Mladen Micic <span>Google review, a month ago</span></figcaption></figure><figure class="q"><blockquote><p>The food is authentic and delicious, family style, and cooked to order. Some of the best I’ve had so far. Marlene was an excellent waitress as well, very hospitable and friendly.</p></blockquote><figcaption>Alexis Gomes <span>Google review, 3 months ago</span></figcaption></figure></div>
-  <div class="voices-foot"><div class="socials"><a class="social sc-insta" href="https://www.instagram.com/pinksaltgrill/" rel="noopener" target="_blank"><span class="sc-t">Follow @pinksaltgrill</span><span class="sc-logo" aria-hidden="true"><svg class="ic"><use href="#i-insta"/></svg></span></a><a class="social sc-yelp" href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="sc-t">450 reviews on Yelp</span><span class="sc-logo" aria-hidden="true"><svg><use href="#i-yelp"/></svg></span></a><a class="social sc-google" href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="sc-t">242 reviews on Google</span><span class="sc-logo" aria-hidden="true"><svg><use href="#i-google"/></svg></span></a></div><a class="more" href="reviews/">Read more reviews <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
-</section>
-
   <nav class="doors desk-only" aria-label="More about Pink Salt Grill">
     <a class="door" href="menu/"><img src="assets/img/hero-malabon-760.webp" width="760" height="1013" alt="" loading="lazy"><span class="door-t">The menu <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="door-s">37 numbered dishes, lunch specials and weekend breakfast, with photos.</span></a>
     <a class="door" href="catering/"><img src="assets/img/lechon-kawali.webp" width="1100" height="1467" alt="" loading="lazy"><span class="door-t">Catering <svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="door-s">Parties large and small. A whole roasted pig with 3 to 5 days' notice.</span></a>
@@ -126,7 +168,9 @@
 
   <div class="phone-only">
     <section class="menu" id="menu" aria-labelledby="menu-h">
+  
   <div class="page-head"><h2 id="menu-h">The whole menu</h2>
+    
     <p class="legend"><span><svg class="st" aria-hidden="true"><use href="#i-star"/></svg> Best seller</span><span><abbr class="tag" title="Vegetarian">V</abbr> Vegetarian</span><span><abbr class="tag" title="Gluten free">GF</abbr> Gluten free</span></p>
   </div>
   <nav class="chips" aria-label="Menu sections"><a href="#m-starters">Starters</a><a href="#m-soups">Soups</a><a href="#m-vegetables">Vegetables</a><a href="#m-seafood">Seafood</a><a href="#m-chef">Chef Specials</a><a href="#m-meats">Pork, Chicken &amp; Beef</a><a href="#m-staples">Filipino Staples</a><a href="#m-noodles">Noodles</a><a href="#m-lunch">Lunch specials</a><a href="#m-breakfast">Weekend breakfast</a><a href="#m-more">Rice, dessert &amp; drinks</a></nav>
@@ -150,7 +194,7 @@
     <address><a href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank">23460 Cinema Dr, Suite D<br>Santa Clarita, CA 91355</a></address>
     <p>First floor of the Valencia Entertainment Center. Park in the private lot or on the street.</p>
     <p>Eat inside or out on the patio. Walk-ins are welcome, and carryout and catering orders can be placed ahead. For a party of 8 or more, call to reserve a table.</p>
-    <div class="actions"><a class="btn btn-call" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (661) 260-3502</a><a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a></div>
+    <div class="actions"><a data-no-ico class="btn btn-call" href="tel:+16612603502"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Call (661) 260-3502</a><a data-no-ico class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Get directions</a></div>
   </div>
   <div class="chalk hours-board" aria-labelledby="hours-hh2">
     <h3 id="hours-hh2">Hours</h3>
@@ -184,7 +228,7 @@
     </div>
     <div class="field"><label for="f-notesh2">What are you thinking of serving? <span class="opt">(optional)</span></label><textarea id="f-notesh2" name="notes" rows="3"></textarea></div>
     <div class="trap" aria-hidden="true"><label for="f-companyh2">Company website</label><input id="f-companyh2" name="company_website" tabindex="-1" autocomplete="off"></div>
-    <button class="btn btn-call" type="submit">Send request</button>
+    <button class="btn btn-call" data-glint type="submit">Send request</button>
     <div class="receipt" role="status" aria-live="polite" hidden>
       <p class="r-h">Got it, thank you!</p>
       <p data-receipt></p>
@@ -211,6 +255,11 @@
   <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Pink+Salt+Grill+Restaurant+and+Catering+23460+Cinema+Dr+Santa+Clarita+CA+91355" rel="noopener" target="_blank"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Directions</a>
   <a href="menu/" data-anchor="#menu">Menu</a>
 </nav>
-<script src="app.js?v=7ea94180" defer></script>
+<div class="pt" aria-hidden="true"><p class="pt-mark">Pink <span>Salt.</span> Grill</p></div>
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/btn.js?v=56a833df" defer></script>
+<script src="app.js?v=426f263c" defer></script>
 </body>
 </html>
