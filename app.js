@@ -160,7 +160,7 @@
     const blocks = $$("[data-cat]", res);
     const cards = $$(".dish", res);
     const count = $(".mcount", box), none = $(".mempty", res);
-    const chips = $$(".chip", box);
+    const sel = $("select", box);
     const links = $$(".mside-l a", menu);
 
     const apply = (diet) => {
@@ -174,12 +174,12 @@
       count.textContent = diet === "all" ? "" : `${n} ${n === 1 ? "dish" : "dishes"}`;
       none.hidden = blocks.some((b) => !b.hidden);
     };
-    chips.forEach((c) => c.addEventListener("click", () => {
-      chips.forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
-      apply(c.dataset.v);
+    sel.value = "all";
+    sel.addEventListener("change", () => {
+      apply(sel.value);
       const top = res.getBoundingClientRect().top;
       if (top < 0) res.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
-    }));
+    });
 
     // mark the section in view
     const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
