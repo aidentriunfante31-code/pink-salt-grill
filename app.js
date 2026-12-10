@@ -153,74 +153,46 @@
   }
   onScroll();
 
-  /* Menu filters: two dropdowns (section, and what's on the plate) show or hide cards in place */
-  $$("[data-menu-filter]").forEach((bar) => {
-    const menu = bar.closest(".menu");
+  /* Menu: section links on the side (the current one is marked while scrolling) and a filter for what's on the plate */
+  $$("[data-menu-filter]").forEach((box) => {
+    const menu = box.closest(".menu");
     const res = $(".mres", menu);
     const blocks = $$("[data-cat]", res);
     const cards = $$(".dish", res);
-    const count = $(".mcount", bar), reset = $(".mreset", bar), none = $(".mempty", res);
-    const dds = $$(".dd", bar);
-    const pick = { cat: "all", diet: "all" };
+    const count = $(".mcount", box), none = $(".mempty", res);
+    const chips = $$(".chip", box);
+    const links = $$(".mside-l a", menu);
 
-    const apply = (scroll) => {
-      cards.forEach((c) => { c.hidden = pick.diet !== "all" && !c.dataset.tags.split(" ").includes(pick.diet); });
+    const apply = (diet) => {
+      cards.forEach((c) => { c.hidden = diet !== "all" && !c.dataset.tags.split(" ").includes(diet); });
       blocks.forEach((b) => {
-        const fits = pick.cat === "all" || b.dataset.cat === pick.cat;
-        const has = b.classList.contains("msec") ? $$(".dish:not([hidden])", b).length > 0 : pick.diet === "all";
-        b.hidden = !(fits && has);
+        b.hidden = b.classList.contains("msec") ? !$$(".dish:not([hidden])", b).length : diet !== "all";
       });
       $(".boards", res).hidden = $$(".board", res).every((b) => b.hidden);
+      links.forEach((a) => { const t = $(a.getAttribute("href"), menu); a.parentElement.hidden = !!(t && t.hidden); });
       const n = cards.filter((c) => !c.closest("[hidden]")).length;
-      count.textContent = n ? `${n} ${n === 1 ? "dish" : "dishes"}` : "";
+      count.textContent = diet === "all" ? "" : `${n} ${n === 1 ? "dish" : "dishes"}`;
       none.hidden = blocks.some((b) => !b.hidden);
-      reset.hidden = pick.cat === "all" && pick.diet === "all";
-      if (scroll) {
-        const gap = res.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
-        if (gap < 0) window.scrollBy({ top: gap - 12, behavior: reduce ? "auto" : "smooth" });
-      }
     };
+    chips.forEach((c) => c.addEventListener("click", () => {
+      chips.forEach((o) => o.setAttribute("aria-pressed", String(o === c)));
+      apply(c.dataset.v);
+      const top = res.getBoundingClientRect().top;
+      if (top < 0) res.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    }));
 
-    const choose = (dd, opt, scroll) => {
-      $$("[role=option]", dd).forEach((o) => o.setAttribute("aria-selected", String(o === opt)));
-      $(".dd-v", dd).textContent = opt.textContent;
-      pick[dd.dataset.dd] = opt.dataset.v;
-      apply(scroll);
-    };
-
-    dds.forEach((dd) => {
-      const btn = $(".dd-b", dd), list = $(".dd-l", dd), opts = $$("[role=option]", dd);
-      const open = () => {
-        dds.forEach((o) => o !== dd && o.dispatchEvent(new Event("close")));
-        list.hidden = false; btn.setAttribute("aria-expanded", "true");
-        (opts.find((o) => o.getAttribute("aria-selected") === "true") || opts[0]).focus({ preventScroll: true });
-      };
-      const close = (back) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); };
-      dd.addEventListener("close", () => close(false));
-      btn.addEventListener("click", () => (list.hidden ? open() : close(true)));
-      btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" && list.hidden) { e.preventDefault(); open(); } });
-      opts.forEach((o) => o.addEventListener("click", () => { choose(dd, o, true); close(true); }));
-      list.addEventListener("keydown", (e) => {
-        const i = opts.indexOf(document.activeElement);
-        const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opts.length - 1 }[e.key];
-        if (go !== undefined) { e.preventDefault(); opts[clamp(go, 0, opts.length - 1)].focus({ preventScroll: true }); }
-        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i > -1) { choose(dd, opts[i], true); close(true); } }
-        else if (e.key === "Escape") { e.preventDefault(); close(true); }
-        else if (e.key === "Tab") close(false);
-      });
-    });
-    document.addEventListener("click", (e) => { if (!bar.contains(e.target)) dds.forEach((dd) => dd.dispatchEvent(new Event("close"))); });
-
-    // Links like menu/#m-soups open straight onto that section
-    const fromHash = () => {
-      const dd = dds[0], opt = $(`[data-v="${location.hash.replace(/^#m-/, "")}"]`, dd);
-      if (opt && location.hash.startsWith("#m-")) choose(dd, opt, false);
-    };
-    fromHash();
-    window.addEventListener("hashchange", fromHash);
-    reset.addEventListener("click", () => { dds.forEach((dd) => choose(dd, $("[data-v=all]", dd), false)); apply(true); });
-    bar.hidden = false;
-    apply(false);
+    // mark the section in view
+    const byId = new Map(links.map((a) => [a.getAttribute("href").slice(1), a]));
+    const seen = new Map();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => seen.set(en.target.id, en.isIntersecting));
+      const cur = blocks.find((b) => seen.get(b.id) && !b.hidden);
+      links.forEach((a) => a.removeAttribute("aria-current"));
+      if (cur && byId.get(cur.id)) byId.get(cur.id).setAttribute("aria-current", "true");
+    }, { rootMargin: "-30% 0px -60% 0px" });
+    blocks.forEach((b) => b.id && io.observe(b));
+    box.hidden = false;
+    apply("all");
   });
 
   /* Menu calculator: each price has a +, and a tab on the side of the screen opens the running total (adds up an order; it sends nothing) */
