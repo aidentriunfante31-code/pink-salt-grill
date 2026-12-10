@@ -153,24 +153,150 @@
   }
   onScroll();
 
-  /* Menu section chips follow the reader */
-  $$(".chips").forEach((nav) => {
-    const chips = $$("a", nav);
-    const byId = new Map(chips.map((a) => [a.getAttribute("href").slice(1), a]));
-    if ("IntersectionObserver" in window) {
-      const spy = new IntersectionObserver((entries) => entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        const a = byId.get(e.target.id); if (!a) return;
-        chips.forEach((c) => c.classList.toggle("on", c === a));
-        nav.scrollTo({ left: a.offsetLeft - 20, behavior: reduce ? "auto" : "smooth" });
-      }), { rootMargin: "-30% 0px -60% 0px" });
-      byId.forEach((_, id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
-    }
-    chips.forEach((a) => a.addEventListener("click", () => {
-      const s = document.getElementById(a.getAttribute("href").slice(1));
-      if (!s) return;
-      s.classList.add("flash"); setTimeout(() => s.classList.remove("flash"), 1400);
-    }));
+  /* Menu filters: two dropdowns (section, and what's on the plate) show or hide cards in place */
+  $$("[data-menu-filter]").forEach((bar) => {
+    const menu = bar.closest(".menu");
+    const res = $(".mres", menu);
+    const blocks = $$("[data-cat]", res);
+    const cards = $$(".dish", res);
+    const count = $(".mcount", bar), reset = $(".mreset", bar), none = $(".mempty", res);
+    const dds = $$(".dd", bar);
+    const pick = { cat: "all", diet: "all" };
+
+    const apply = (scroll) => {
+      cards.forEach((c) => { c.hidden = pick.diet !== "all" && !c.dataset.tags.split(" ").includes(pick.diet); });
+      blocks.forEach((b) => {
+        const fits = pick.cat === "all" || b.dataset.cat === pick.cat;
+        const has = b.classList.contains("msec") ? $$(".dish:not([hidden])", b).length > 0 : pick.diet === "all";
+        b.hidden = !(fits && has);
+      });
+      $(".boards", res).hidden = $$(".board", res).every((b) => b.hidden);
+      const n = cards.filter((c) => !c.closest("[hidden]")).length;
+      count.textContent = n ? `${n} ${n === 1 ? "dish" : "dishes"}` : "";
+      none.hidden = blocks.some((b) => !b.hidden);
+      reset.hidden = pick.cat === "all" && pick.diet === "all";
+      if (scroll) {
+        const gap = res.getBoundingClientRect().top - bar.getBoundingClientRect().bottom;
+        if (gap < 0) window.scrollBy({ top: gap - 12, behavior: reduce ? "auto" : "smooth" });
+      }
+    };
+
+    const choose = (dd, opt, scroll) => {
+      $$("[role=option]", dd).forEach((o) => o.setAttribute("aria-selected", String(o === opt)));
+      $(".dd-v", dd).textContent = opt.textContent;
+      pick[dd.dataset.dd] = opt.dataset.v;
+      apply(scroll);
+    };
+
+    dds.forEach((dd) => {
+      const btn = $(".dd-b", dd), list = $(".dd-l", dd), opts = $$("[role=option]", dd);
+      const open = () => {
+        dds.forEach((o) => o !== dd && o.dispatchEvent(new Event("close")));
+        list.hidden = false; btn.setAttribute("aria-expanded", "true");
+        (opts.find((o) => o.getAttribute("aria-selected") === "true") || opts[0]).focus({ preventScroll: true });
+      };
+      const close = (back) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); if (back) btn.focus(); };
+      dd.addEventListener("close", () => close(false));
+      btn.addEventListener("click", () => (list.hidden ? open() : close(true)));
+      btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" && list.hidden) { e.preventDefault(); open(); } });
+      opts.forEach((o) => o.addEventListener("click", () => { choose(dd, o, true); close(true); }));
+      list.addEventListener("keydown", (e) => {
+        const i = opts.indexOf(document.activeElement);
+        const go = { ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: opts.length - 1 }[e.key];
+        if (go !== undefined) { e.preventDefault(); opts[clamp(go, 0, opts.length - 1)].focus({ preventScroll: true }); }
+        else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (i > -1) { choose(dd, opts[i], true); close(true); } }
+        else if (e.key === "Escape") { e.preventDefault(); close(true); }
+        else if (e.key === "Tab") close(false);
+      });
+    });
+    document.addEventListener("click", (e) => { if (!bar.contains(e.target)) dds.forEach((dd) => dd.dispatchEvent(new Event("close"))); });
+
+    // Links like menu/#m-soups open straight onto that section
+    const fromHash = () => {
+      const dd = dds[0], opt = $(`[data-v="${location.hash.replace(/^#m-/, "")}"]`, dd);
+      if (opt && location.hash.startsWith("#m-")) choose(dd, opt, false);
+    };
+    fromHash();
+    window.addEventListener("hashchange", fromHash);
+    reset.addEventListener("click", () => { dds.forEach((dd) => choose(dd, $("[data-v=all]", dd), false)); apply(true); });
+    bar.hidden = false;
+    apply(false);
+  });
+
+  /* Menu calculator: each price has a + and the bar keeps a running total (adds up an order; it sends nothing) */
+  $$(".menu").forEach((menu) => {
+    const calc = $("[data-calc]", menu);
+    if (!calc) return;
+    const bar = $(".calc-bar", calc), panel = $(".calc-panel", calc), linesEl = $("[data-lines]", calc);
+    const totalEl = $("[data-total]", calc), countEl = $("[data-count]", calc), status = $("[data-status]", calc);
+    const lines = new Map(); // key -> { name, opt, price, qty, rows: [price rows on the menu] }
+    const money = (v) => v.toFixed(2);
+    const keyOf = (b) => [b.dataset.name, b.dataset.opt, b.dataset.price].join("|");
+    const mk = (cls, label, text) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = cls; b.setAttribute("aria-label", label);
+      if (text) b.textContent = text;
+      return b;
+    };
+
+    const change = (k, by) => {
+      const l = lines.get(k);
+      if (!l) return;
+      l.qty = Math.max(0, l.qty + by);
+      if (!l.qty) lines.delete(k);
+      render();
+    };
+
+    const render = () => {
+      let total = 0, n = 0;
+      linesEl.replaceChildren();
+      lines.forEach((l, k) => {
+        total += l.price * l.qty; n += l.qty;
+        const li = document.createElement("li");
+        const name = document.createElement("span");
+        name.textContent = l.opt ? `${l.name}, ${l.opt}` : l.name;
+        const q = document.createElement("span"); q.className = "cl-q";
+        const out = document.createElement("output"); out.textContent = l.qty;
+        const less = mk("sub", `Remove one ${l.name} ${l.opt}`.trim()), more = mk("add", `Add one ${l.name} ${l.opt}`.trim());
+        more.innerHTML = "<i aria-hidden=\"true\"></i>";
+        less.addEventListener("click", () => change(k, -1));
+        more.addEventListener("click", () => change(k, 1));
+        q.append(less, out, more);
+        const p = document.createElement("span"); p.className = "cl-p"; p.textContent = money(l.price * l.qty);
+        li.append(name, q, p);
+        linesEl.append(li);
+      });
+      $$(".add[data-name]", menu).forEach((b) => {
+        const l = lines.get(keyOf(b)), pt = $(".pp", b.parentElement), less = $(".sub", b.parentElement);
+        b.classList.toggle("on", !!l);
+        if (l) pt.dataset.q = l.qty; else delete pt.dataset.q;
+        if (less) less.hidden = !l;
+      });
+      totalEl.textContent = money(total);
+      countEl.textContent = n ? `${n} ${n === 1 ? "item" : "items"}` : "";
+      status.textContent = n ? `${n} ${n === 1 ? "item" : "items"}, total ${money(total)}` : "Your total is empty.";
+      calc.hidden = n === 0;
+      if (!n) { panel.hidden = true; bar.setAttribute("aria-expanded", "false"); }
+    };
+
+    $$(".add[data-name]", menu).forEach((b) => {
+      const less = mk("sub", `Remove one ${b.dataset.name} ${b.dataset.opt}`.trim());
+      less.hidden = true;
+      b.before(less);
+      less.addEventListener("click", () => change(keyOf(b), -1));
+      b.addEventListener("click", () => {
+        const k = keyOf(b), l = lines.get(k);
+        if (l) l.qty += 1;
+        else lines.set(k, { name: b.dataset.name, opt: b.dataset.opt, price: parseFloat(b.dataset.price), qty: 1 });
+        render();
+      });
+    });
+    bar.addEventListener("click", () => {
+      panel.hidden = !panel.hidden;
+      bar.setAttribute("aria-expanded", String(!panel.hidden));
+    });
+    $("[data-clear]", calc).addEventListener("click", () => { lines.clear(); render(); });
+    render();
   });
 
   /* Catering request: checks the basics, sends nothing on the concept */
@@ -292,7 +418,7 @@
     }
 
     // Reveals
-    $$(".tbl-head > *, .voices .pull, .q, .sec-head > *").forEach((el) => {
+    $$(".voices .pull, .q, .sec-head > *").forEach((el) => {
       gsap.from(el, { y: 44, opacity: 0, duration: 1.1, ease: "power3.out", scrollTrigger: { trigger: el, start: "top 88%" } });
     });
     if ($(".page-sub .page-head h1")) gsap.from(".page-head h1", { yPercent: 40, opacity: 0, duration: 1.2, ease: "power4.out", delay: root.classList.contains("pt-open") ? 0.45 : 0.1 });
@@ -301,7 +427,7 @@
     document.fonts?.ready.then(() => ST.refresh());
   }
 
-  // Same-page links glide (the phone home page's nav, the cue, "Set your own table")
+  // Same-page links glide (the phone home page's nav, the cue)
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
     if (!a || !lenis) return;
@@ -312,83 +438,6 @@
     lenis.scrollTo(t, { offset: -topH() - 8, duration: 1.4 });
     history.replaceState(null, "", id);
   });
-
-  /* ---------- Set the table ---------- */
-  const tbl = $(".tbl");
-  if (tbl) {
-    const top_ = $(".tbl-top", tbl), list = $$(".td", tbl);
-    const status = $(".tbl-status", tbl), totalEl = $("[data-total]", tbl), itemsEl = $("[data-items]", tbl), badge = $("[data-badge]", tbl);
-    const clear = $(".tbl-clear", tbl);
-    const SLOTS = [[30, 36, -8], [70, 34, 7], [50, 68, -3], [22, 74, 11], [78, 72, -12], [50, 22, 4]];
-    const MAX = SLOTS.length;
-    const set = new Map(); // dish no -> { el, slot }
-    const choice = (li) => {
-      const r = $("input:checked", li);
-      return r ? { label: r.dataset.label, price: parseFloat(r.dataset.price) } : { label: "", price: parseFloat($(".td-price", li).dataset.price) };
-    };
-    const money = (v) => v.toFixed(2);
-    const render = () => {
-      let total = 0;
-      const names = [];
-      set.forEach((v, n) => {
-        const li = list.find((l) => l.dataset.n === String(n));
-        const c = choice(li);
-        total += c.price;
-        names.push(`${li.dataset.name}${c.label ? " (" + c.label + ")" : ""}`);
-      });
-      totalEl.textContent = money(total);
-      itemsEl.innerHTML = names.map((t) => `<li>${t}</li>`).join("");
-      const n = set.size;
-      status.textContent = n ? `${n} ${n === 1 ? "plate" : "plates"} on the table${n === MAX ? ", and that's a full table" : ""}. Menu total ${money(total)}.` : "The table is empty.";
-      badge.textContent = n ? `${n} · ${money(total)}` : "";
-      top_.classList.toggle("has", n > 0);
-      clear.disabled = n === 0;
-      list.forEach((li) => {
-        const b = $(".td-add", li), on = set.has(Number(li.dataset.n));
-        b.disabled = !on && n >= MAX;
-      });
-    };
-    const freeSlot = () => { const used = new Set([...set.values()].map((v) => v.slot)); return SLOTS.findIndex((_, i) => !used.has(i)); };
-    const add = (li) => {
-      const n = Number(li.dataset.n), slot = freeSlot();
-      if (slot < 0) return;
-      const [l, t, r] = SLOTS[slot];
-      const el = document.createElement("div");
-      el.className = "tp";
-      el.style.cssText = `--l:${l}%;--t:${t}%;--r:${r}deg;--z:${slot + 1}`;
-      el.innerHTML = `<img src="${$(".td-img", li).getAttribute("src")}" alt="">`;
-      top_.append(el);
-      set.set(n, { el, slot });
-      li.classList.add("on");
-      $(".td-add", li).setAttribute("aria-pressed", "true");
-      if (!reduce && gsap) {
-        const a = $(".td-img", li).getBoundingClientRect(), b = el.getBoundingClientRect();
-        const onScreen = a.bottom > 0 && a.top < innerHeight;
-        if (onScreen) {
-          gsap.from(el, { x: a.left + a.width / 2 - (b.left + b.width / 2), y: a.top + a.height / 2 - (b.top + b.height / 2), scale: a.width / b.width, rotation: -120, duration: 0.9, ease: "power3.inOut" });
-        } else {
-          gsap.from(el, { yPercent: -60, scale: 1.3, opacity: 0, rotation: -40, duration: 0.7, ease: "power3.out" });
-        }
-      }
-      render();
-    };
-    const remove = (li) => {
-      const n = Number(li.dataset.n), v = set.get(n);
-      if (!v) return;
-      set.delete(n);
-      li.classList.remove("on");
-      $(".td-add", li).setAttribute("aria-pressed", "false");
-      if (!reduce && gsap) gsap.to(v.el, { y: -40, scale: 1.12, opacity: 0, rotation: "+=30", duration: 0.45, ease: "power2.in", onComplete: () => v.el.remove() });
-      else v.el.remove();
-      render();
-    };
-    list.forEach((li) => {
-      $(".td-add", li).addEventListener("click", () => (set.has(Number(li.dataset.n)) ? remove(li) : add(li)));
-      $$("input", li).forEach((r) => r.addEventListener("change", render));
-    });
-    clear.addEventListener("click", () => { list.forEach((li) => set.has(Number(li.dataset.n)) && remove(li)); });
-    render();
-  }
 
   /* Doors lean toward a mouse pointer */
   if (!reduce && matchMedia("(hover: hover) and (pointer: fine)").matches) {
