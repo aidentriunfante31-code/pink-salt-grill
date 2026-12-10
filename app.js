@@ -223,12 +223,13 @@
     apply(false);
   });
 
-  /* Menu calculator: each price has a + and the bar keeps a running total (adds up an order; it sends nothing) */
+  /* Menu calculator: each price has a +, and a tab on the side of the screen opens the running total (adds up an order; it sends nothing) */
   $$(".menu").forEach((menu) => {
     const calc = $("[data-calc]", menu);
     if (!calc) return;
-    const bar = $(".calc-bar", calc), panel = $(".calc-panel", calc), linesEl = $("[data-lines]", calc);
+    const tab = $(".calc-tab", calc), panel = $(".calc-panel", calc), linesEl = $("[data-lines]", calc);
     const totalEl = $("[data-total]", calc), countEl = $("[data-count]", calc), status = $("[data-status]", calc);
+    const tabText = $("[data-tab]", calc), empty = $("[data-empty]", calc), clear = $("[data-clear]", calc);
     const lines = new Map(); // key -> { name, opt, price, qty, rows: [price rows on the menu] }
     const money = (v) => v.toFixed(2);
     const keyOf = (b) => [b.dataset.name, b.dataset.opt, b.dataset.price].join("|");
@@ -273,10 +274,16 @@
         if (less) less.hidden = !l;
       });
       totalEl.textContent = money(total);
-      countEl.textContent = n ? `${n} ${n === 1 ? "item" : "items"}` : "";
+      countEl.textContent = n; countEl.hidden = !n;
+      tabText.textContent = n ? `Total ${money(total)}` : "Calculator";
+      tab.setAttribute("aria-label", n ? `Calculator: ${n} ${n === 1 ? "item" : "items"}, total ${money(total)}` : "Open the calculator");
       status.textContent = n ? `${n} ${n === 1 ? "item" : "items"}, total ${money(total)}` : "Your total is empty.";
-      calc.hidden = n === 0;
-      if (!n) { panel.hidden = true; bar.setAttribute("aria-expanded", "false"); }
+      empty.hidden = !!n; linesEl.hidden = !n; clear.hidden = !n;
+    };
+    const show = (open) => {
+      panel.hidden = !open;
+      tab.setAttribute("aria-expanded", String(open));
+      if (open) $(".calc-x", calc).focus();
     };
 
     $$(".add[data-name]", menu).forEach((b) => {
@@ -289,13 +296,14 @@
         if (l) l.qty += 1;
         else lines.set(k, { name: b.dataset.name, opt: b.dataset.opt, price: parseFloat(b.dataset.price), qty: 1 });
         render();
+        if (!reduce) { tab.classList.remove("bump"); void tab.offsetWidth; tab.classList.add("bump"); }
       });
     });
-    bar.addEventListener("click", () => {
-      panel.hidden = !panel.hidden;
-      bar.setAttribute("aria-expanded", String(!panel.hidden));
-    });
-    $("[data-clear]", calc).addEventListener("click", () => { lines.clear(); render(); });
+    tab.addEventListener("click", () => show(panel.hidden));
+    $(".calc-x", calc).addEventListener("click", () => { show(false); tab.focus(); });
+    panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { show(false); tab.focus(); } });
+    clear.addEventListener("click", () => { lines.clear(); render(); $(".calc-x", calc).focus(); });
+    calc.hidden = false;
     render();
   });
 
