@@ -163,6 +163,23 @@
     const sel = $("select", box);
     const links = $$(".mside-l a", menu);
 
+    // phones: a "jump to section" dropdown built from the same links (CSS hides it on desktop)
+    const jumpWrap = document.createElement("span");
+    jumpWrap.className = "msel msel-jump";
+    const jump = document.createElement("select");
+    jump.setAttribute("aria-label", "Jump to a menu section");
+    jump.add(new Option("Jump to section", ""));
+    links.forEach((a) => jump.add(new Option(a.textContent, a.getAttribute("href").slice(1))));
+    jumpWrap.append(jump);
+    sel.closest(".msel").after(jumpWrap);
+    jump.addEventListener("change", () => {
+      const t = jump.value && document.getElementById(jump.value);
+      if (!t) return;
+      // same glide as the section links: let the shared click handler scroll it
+      const a = links.find((l) => l.getAttribute("href") === "#" + jump.value);
+      if (window.__lenis && a) a.click(); else t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    });
+
     const apply = (diet) => {
       cards.forEach((c) => { c.hidden = diet !== "all" && !c.dataset.tags.split(" ").includes(diet); });
       blocks.forEach((b) => {
@@ -170,6 +187,7 @@
       });
       $(".boards", res).hidden = $$(".board", res).every((b) => b.hidden);
       links.forEach((a) => { const t = $(a.getAttribute("href"), menu); a.parentElement.hidden = !!(t && t.hidden); });
+      $$("option", jump).forEach((o) => { if (o.value) { const t = document.getElementById(o.value); o.hidden = o.disabled = !!(t && t.hidden); } });
       const n = cards.filter((c) => !c.closest("[hidden]")).length;
       count.textContent = diet === "all" ? "" : `${n} ${n === 1 ? "dish" : "dishes"}`;
       none.hidden = blocks.some((b) => !b.hidden);
@@ -189,6 +207,7 @@
       const cur = blocks.find((b) => seen.get(b.id) && !b.hidden);
       links.forEach((a) => a.removeAttribute("aria-current"));
       if (cur && byId.get(cur.id)) byId.get(cur.id).setAttribute("aria-current", "true");
+      jump.value = cur && byId.get(cur.id) ? cur.id : "";
     }, { rootMargin: "-30% 0px -60% 0px" });
     blocks.forEach((b) => b.id && io.observe(b));
     box.hidden = false;
@@ -276,6 +295,14 @@
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { show(false); tab.focus(); } });
     clear.addEventListener("click", () => { lines.clear(); render(); $(".calc-x", calc).focus(); });
     calc.hidden = false;
+    // the tab only shows while the menu is on screen; leaving the menu closes the panel
+    const showTab = (on) => {
+      calc.classList.toggle("in", on);
+      if (!on && !panel.hidden) show(false);
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => showTab(e.isIntersecting), { rootMargin: "-20% 0px -20% 0px" }).observe(menu);
+    } else showTab(true);
     render();
   });
 
