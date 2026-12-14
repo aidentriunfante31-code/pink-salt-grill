@@ -823,3 +823,45 @@ html.pt-open .pt-mark { opacity: 0; scale: 0.9; transition: opacity 0.3s, scale 
 .mh-frame img { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; box-shadow: none; }
 @media (max-width: 1099px) { .page-menu .menu { --fw: 26vw; --ft: 30px; } }
 @media (max-width: 767px) { .mh-frame { display: none; } .page-menu .page-head { max-width: none; min-height: 0; } }
+
+/* ---- menu keywords + descriptions (printed-menu update) ---- */
+.dish-tx p.kw { margin: 2px auto 0; font: italic 400 15px/1.3 var(--sans); color: var(--pink); }
+.pd { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.35; font-weight: 400; opacity: 0.72; }
+.board .pd { opacity: 0.66; }
+.pl li > span:first-child { min-width: 0; }
+.pl .pn { display: block; min-width: 0; }
+.pl li .pl-p > .pp:only-child { opacity: 0.7; font-weight: 500; }
+
+/* ---- phones: menu as a clean one-column list (photo left, text right) ---- */
+@media (max-width: 767px) {
+  .dishes { grid-template-columns: 1fr; gap: 0; padding-top: 6px; }
+  .dish { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 14px; text-align: left; padding: 16px 0; border-bottom: 1px solid rgba(91, 59, 36, 0.14); }
+  .dish:last-child { border-bottom: 0; }
+  .dish .ph { grid-row: 1 / span 2; width: 92px; margin: 0; border-radius: 10px; align-self: start; }
+  .dish .ph-n { left: 5px; top: 5px; min-width: 22px; height: 22px; padding: 0 6px; font-size: 11px; line-height: 22px; border-radius: 11px; }
+  .dish .ph-none span { font-size: 30px; }
+  .dish-tx { grid-column: 2; }
+  .dish h4 { font-size: 18px; text-wrap: pretty; }
+  .dish-tx p { margin: 4px 0 0; max-width: none; font-size: 14.5px; }
+  .dish-tx p.kw { margin: 2px 0 0; font-size: 14.5px; }
+  .dish .dish-p { grid-column: 2; align-items: stretch; margin-top: 10px; gap: 6px; }
+  .dish .po { justify-content: space-between; }
+  .dish .po > .add, .dish .po > .sub { margin-left: auto; }
+  .dish .po > .sub:not([hidden]) + .add { margin-left: 0; }
+  .board .pl li, .chalk .pl li { font-size: 16px; }
+}
+
+/* ---- phones: keep the "rest of the table" plates off the headline ---- */
+@media (max-width: 767px) {
+  .sv-stage { --pw: min(70vw, 38svh); --ps: min(30vw, 17svh); }
+  .sv-main, .sv-num { top: 29%; }
+  .s1 { left: 14%; top: 10%; } .s2 { left: 88%; top: 12%; } .s3 { left: 10%; top: 40%; } .s4 { left: 90%; top: 43%; }
+  .sv-stage::after { content: ""; position: absolute; inset: auto 0 0; height: 58%; z-index: 3; pointer-events: none;
+    background: linear-gradient(to bottom, rgba(20, 13, 9, 0), rgba(20, 13, 9, 0.9) 38%, #140d09 70%); }
+}
+@media (max-width: 767px) {
+  .calc-tab { width: 24px; min-height: 50px; }
+  .calc-tab:hover { width: 24px; }
+  .dish .dish-p { padding-right: 18px; } /* + buttons clear the calculator tab */
+}
+@media (max-width: 767px) { .extras .pl li { padding-right: 16px; } }
