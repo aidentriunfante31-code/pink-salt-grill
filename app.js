@@ -369,6 +369,29 @@
     });
   }
 
+  const film = $(".hero-film");
+  if (film) {
+    const toggle = $(".film-toggle");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let enabled = !motion.matches;
+    let visible = false;
+    const update = () => {
+      if (visible && enabled && !document.hidden) film.play().catch(() => {});
+      else film.pause();
+    };
+    toggle.hidden = false;
+    toggle.onclick = () => { enabled = film.paused; update(); };
+    film.onplaying = () => { toggle.textContent = "Pause film"; };
+    film.onpause = () => { toggle.textContent = "Play film"; };
+    film.onerror = () => { toggle.hidden = true; };
+    motion.onchange = () => { enabled = !motion.matches; update(); };
+    document.addEventListener("visibilitychange", update);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }).observe(film);
+  }
+
   /* ---------- Motion: smooth scroll (wheel and touch) and scroll-driven scenes ---------- */
   const gsap = window.gsap, ST = window.ScrollTrigger;
   let lenis = null;
@@ -383,35 +406,6 @@
       lenis.on("scroll", ST.update);
       gsap.ticker.add((t) => lenis.raf(t * 1000));
       gsap.ticker.lagSmoothing(0);
-    }
-
-    // Hero walk-in: the scroll is pinned while it plays the walk from the street into the dining room.
-    const walk = $(".walk-frame");
-    if (walk) {
-      const N = +walk.dataset.walk, cv = $("canvas", walk), cx = cv.getContext("2d"), imgs = [];
-      let cur = 0;
-      const draw = () => {
-        let k = cur; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--; // nearest frame already loaded
-        const im = imgs[k]; if (!im || !im.naturalWidth) return;
-        const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
-        const w = im.naturalWidth * s, h = im.naturalHeight * s;
-        cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
-      };
-      const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(); };
-      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.src = "assets/walk/w" + String(i + 1).padStart(3, "0") + ".webp"; im.onload = () => { if (i <= cur) draw(); }; imgs.push(im); }
-      size(); addEventListener("resize", size); walk.classList.add("walk-live");
-      gsap.matchMedia().add({ wide: "(min-width: 768px)", narrow: "(max-width: 767px)" }, (ctx) => {
-        const { wide } = ctx.conditions, f = { i: 0 };
-        // a hero taller than the screen pins once all of it is in view
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: ".hero", start: () => wide && $(".hero").offsetHeight > innerHeight - topH() ? "bottom bottom" : "top " + topH(), end: () => "+=" + innerHeight * (wide ? 1.4 : 1.6), pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
-            onUpdate: (st) => walk.classList.toggle("walked", st.progress > 0.92) },
-        });
-        tl.to(f, { i: N - 1, duration: 10, onUpdate: () => { const n = Math.round(f.i); if (n !== cur) { cur = n; draw(); } } }, 0);
-        return () => size();
-      });
-      gsap.from(".wm-xl .wm-l", { yPercent: 70, opacity: 0, duration: 1.3, stagger: 0.1, ease: "power4.out", delay: root.classList.contains("pt-open") ? 0.45 : 0.1 });
     }
 
     // The serving scene (pinned, scrubbed): Sisig comes down onto the table, then the rest of the table arrives.
