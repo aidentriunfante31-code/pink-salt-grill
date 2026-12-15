@@ -99,13 +99,14 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
 .pf-src { grid-area: src; font: 700 12px/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; opacity: 0.8; margin-bottom: 6px; }
 .pf-n { grid-area: n; font: 400 24px/1 var(--serif); }
 .pf-c { grid-area: c; font-size: 14px; opacity: 0.85; margin-top: 4px; }
-.rstars { grid-area: stars; position: relative; display: inline-block; line-height: 0; }
+.rstars { grid-area: stars; position: relative; display: inline-block; line-height: 0; white-space: nowrap; }
 .rstars svg { width: 17px; height: 17px; margin-right: 1px; }
 .rs-bg svg { fill: rgba(140, 110, 80, 0.3); }
 [data-dark] .rs-bg svg { fill: rgba(243, 233, 216, 0.22); }
 .rs-fg { position: absolute; inset: 0 auto 0 0; width: var(--fill); overflow: hidden; white-space: nowrap; }
 .rs-fg svg { fill: var(--gold-hi); }
 .voices .rs-fg svg, .page-sub .rs-fg svg { fill: var(--gold); }
+@media (max-width: 400px) { .proof a { min-width: 0; padding: 12px; column-gap: 6px; } .rstars svg { width: 14px; height: 14px; } }
 
 /* Shadow-box frames, like the gold leaf art on their wall */
 .frame {
