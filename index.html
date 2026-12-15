@@ -21,8 +21,8 @@
 <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <script>try{if(sessionStorage.getItem("psg-pt")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("pt-arrive")}catch(e){}</script>
 <link rel="stylesheet" href="assets/btn.css?v=f73f3931">
-<link rel="stylesheet" href="styles.css?v=5d29715a">
-<link rel="preload" as="image" href="assets/film/visit.jpg" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=36862d3e">
+<link rel="preload" as="image" href="assets/tour/entry.webp">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Restaurant","name":"Pink Salt Grill Restaurant and Catering",
 "description":"Filipino family recipes cooked to order. Dine in, takeout and catering in Valencia, Santa Clarita.",
@@ -70,8 +70,18 @@
       </div>
       <ul class="proof"><li><a href="https://www.google.com/maps/place/Pink+Salt+Grill+Restaurant+and+Catering/@34.4193808,-118.5466082,17z/data=!4m8!3m7!1s0x80c28712c08f4477:0x2853ff597dd0a924!8m2!3d34.4193808!4d-118.5466082!9m1!1b1" rel="noopener" target="_blank"><span class="pf-src">Google</span><span class="rstars" style="--fill:94.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.7</span><span class="pf-c">242 reviews</span></a></li><li><a href="https://www.yelp.com/biz/pink-salt-grill-santa-clarita" rel="noopener" target="_blank"><span class="pf-src">Yelp</span><span class="rstars" style="--fill:86.0%" aria-hidden="true"><span class="rs-bg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span><span class="rs-fg"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span></span><span class="pf-n">4.3</span><span class="pf-c">450 reviews</span></a></li></ul>
     </div>
-    <video class="hero-film" aria-hidden="true" muted playsinline loop preload="none" poster="assets/film/visit.jpg" src="assets/film/visit.mp4"></video>
-    <button type="button" class="film-toggle" hidden>Play film</button>
+    <div class="tour" role="group" aria-label="Restaurant photo tour">
+      <img src="assets/tour/entry.webp" alt="Pink Salt Grill entrance in Suite D" fetchpriority="high">
+      <img src="assets/tour/lamps.webp" alt="Dining tables beneath woven pendant lights" hidden>
+      <img src="assets/tour/tables.webp" alt="Tables along the right wall" hidden>
+      <img src="assets/tour/back.webp" alt="Back seating beside the room divider" hidden>
+      <div class="tour-nav" hidden>
+        <button type="button" aria-label="Previous view"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <span aria-live="polite" aria-atomic="true">1 / 4 &middot; Entrance</span>
+        <button type="button" aria-label="Next view"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
+      <small>AI-enhanced photos</small>
+    </div>
     <a class="cue" href="#kitchen"><span>Into the kitchen</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </section>
 
@@ -251,6 +261,6 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/vendor/lenis.min.js" defer></script>
 <script src="assets/btn.js?v=56a833df" defer></script>
-<script src="app.js?v=9195f894" defer></script>
+<script src="app.js?v=e0de216e" defer></script>
 </body>
 </html>
