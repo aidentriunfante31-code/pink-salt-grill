@@ -306,7 +306,7 @@
     render();
   });
 
-  /* Catering request: checks the basics, sends nothing on the concept */
+  /* Catering request: checks the basics, then hands off to a phone call (nothing is sent from the page) */
   $$(".cat-form").forEach((form) => {
     const receipt = $(".receipt", form);
     const mark = (input, msg) => {
@@ -333,10 +333,10 @@
       if (!ok) { $('[aria-invalid="true"]', form).focus(); return; }
       const when = date.value ? ` for ${new Date(date.value + "T12:00:00").toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}` : "";
       const count = guests.value ? ` (${guests.value} guests)` : "";
-      $("[data-receipt]", receipt).textContent = `We'd call ${name.value.trim()} at ${tel.value.trim()} about your event${when}${count}.`;
+      $("[data-receipt]", receipt).textContent = `Tell us it's ${name.value.trim()}, calling about an event${when}${count}.`;
       receipt.hidden = false;
       const sb = $('button[type="submit"]', form);
-      if (window.btnKit) window.btnKit.text(sb, "Request noted"); else sb.textContent = "Request noted";
+      sb.hidden = true; // the call button in the note takes over
     });
   });
 
@@ -385,15 +385,33 @@
       gsap.ticker.lagSmoothing(0);
     }
 
-    // Hero: the frame straightens and rises, the name drifts apart, the lamps hang back.
-    if ($(".hero .wm-xl")) {
-      const hero = { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.6 };
-      gsap.fromTo(".hero-frame", { rotationY: -14, rotationX: 6, y: 0 }, { rotationY: 4, rotationX: 0, y: -90, ease: "none", scrollTrigger: hero });
-      gsap.to(".wm-1", { xPercent: -10, ease: "none", scrollTrigger: hero });
-      gsap.to(".wm-3", { xPercent: 14, ease: "none", scrollTrigger: hero });
-      gsap.to(".lamps", { yPercent: 30, ease: "none", scrollTrigger: hero });
+    // Hero walk-in: the scroll is pinned while it plays the walk from the street into the dining room.
+    const walk = $(".walk-frame");
+    if (walk) {
+      const N = +walk.dataset.walk, cv = $("canvas", walk), cx = cv.getContext("2d"), imgs = [];
+      let cur = 0;
+      const draw = () => {
+        let k = cur; while (k > 0 && !(imgs[k] && imgs[k].complete && imgs[k].naturalWidth)) k--; // nearest frame already loaded
+        const im = imgs[k]; if (!im || !im.naturalWidth) return;
+        const W = cv.width, H = cv.height, s = Math.max(W / im.naturalWidth, H / im.naturalHeight);
+        const w = im.naturalWidth * s, h = im.naturalHeight * s;
+        cx.drawImage(im, (W - w) / 2, (H - h) / 2, w, h);
+      };
+      const size = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = cv.clientWidth * d; cv.height = cv.clientHeight * d; draw(); };
+      for (let i = 0; i < N; i++) { const im = new Image(); im.decoding = "async"; im.src = "assets/walk/w" + String(i + 1).padStart(3, "0") + ".webp"; im.onload = () => { if (i <= cur) draw(); }; imgs.push(im); }
+      size(); addEventListener("resize", size); walk.classList.add("walk-live");
+      gsap.matchMedia().add({ wide: "(min-width: 768px)", narrow: "(max-width: 767px)" }, (ctx) => {
+        const { wide } = ctx.conditions, f = { i: 0 };
+        // a hero taller than the screen pins once all of it is in view
+        const tl = gsap.timeline({
+          defaults: { ease: "none" },
+          scrollTrigger: { trigger: ".hero", start: () => wide && $(".hero").offsetHeight > innerHeight - topH() ? "bottom bottom" : "top " + topH(), end: () => "+=" + innerHeight * (wide ? 1.4 : 1.6), pin: true, scrub: 0.4, anticipatePin: 1, invalidateOnRefresh: true,
+            onUpdate: (st) => walk.classList.toggle("walked", st.progress > 0.92) },
+        });
+        tl.to(f, { i: N - 1, duration: 10, onUpdate: () => { const n = Math.round(f.i); if (n !== cur) { cur = n; draw(); } } }, 0);
+        return () => size();
+      });
       gsap.from(".wm-xl .wm-l", { yPercent: 70, opacity: 0, duration: 1.3, stagger: 0.1, ease: "power4.out", delay: root.classList.contains("pt-open") ? 0.45 : 0.1 });
-      gsap.from(".hero-frame", { opacity: 0, scale: 0.92, duration: 1.4, ease: "power3.out", delay: 0.35 });
     }
 
     // The serving scene (pinned, scrubbed): Sisig comes down onto the table, then the rest of the table arrives.

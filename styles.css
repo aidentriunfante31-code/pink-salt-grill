@@ -131,19 +131,6 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
     var(--night);
   color: var(--on-night);
 }
-.lamps { position: absolute; inset: 0 0 auto 0; height: 46vh; pointer-events: none; }
-.lamp { position: absolute; top: -8px; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite alternate; }
-.lamp svg { width: 100%; height: 100%; overflow: visible; }
-.lamp::after { content: ""; position: absolute; left: 50%; top: 78%; width: 260%; aspect-ratio: 1; translate: -50% -30%; background: radial-gradient(closest-side, rgba(255, 196, 120, 0.3), rgba(255, 170, 90, 0.08) 55%, transparent); pointer-events: none; }
-.l1 { left: 9%; width: 70px; height: 150px; }
-.l2 { left: 36%; width: 92px; height: 210px; animation-duration: 9s; animation-delay: -3s; }
-.l3 { left: 54%; width: 60px; height: 120px; animation-duration: 8s; animation-delay: -5s; }
-#i-lamp .cord, .lamp .cord { stroke: #4a3a2e; stroke-width: 1.4; fill: none; }
-.lamp .cap { fill: #3a2c22; }
-.lamp .drum { fill: #c59253; }
-.lamp .weave { stroke: #7a4f26; stroke-width: 1.3; fill: none; opacity: 0.8; }
-.lamp .mouth { fill: #ffe0a6; }
-@keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
 .hero-copy { position: relative; z-index: 2; display: grid; gap: 22px; justify-items: start; padding-top: clamp(40px, 10vh, 120px); }
 .wordmark { font-size: clamp(56px, 8.4vw, 132px); line-height: 0.92; letter-spacing: -0.025em; }
 .wordmark .wm-2 { color: var(--pink-hi); }
@@ -567,8 +554,6 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
   .hero-copy { padding-top: 70px; gap: 18px; }
   .wordmark { font-size: clamp(54px, 17vw, 76px); }
   .hero-frame { max-width: 82%; }
-  .lamps { height: 30vh; }
-  .l1 { left: 4%; width: 48px; height: 104px; } .l2 { left: 58%; width: 62px; height: 140px; } .l3 { display: none; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
   .proof { width: 100%; }
   .proof li { flex: 1; }
@@ -578,10 +563,10 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
   .k-line { font-size: clamp(26px, 7.6vw, 34px); }
   .k-tc { right: 20px; bottom: calc(6svh + 18px); }
   .k-bars i { height: 6svh; }
-  .gallery { grid-template-columns: 1fr 1fr; gap: 28px 14px; }
-  .gallery .hang { grid-column: auto !important; grid-row: auto !important; margin-top: 0 !important; }
-  .g-b { grid-column: 1 / -1 !important; }
-  .g-b .frame { aspect-ratio: 4 / 3; }
+  /* phones: two even columns of square photos; minmax(0, 1fr) keeps a long price from pushing a column off screen */
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+  .gallery .hang { grid-column: auto !important; grid-row: auto !important; margin-top: 0 !important; min-width: 0; }
+  .gallery .hang .frame { aspect-ratio: 1 / 1; }
   .label b { font-size: 18px; }
   .label { grid-template-columns: 1fr; font-size: 14px; }
   .quotes { grid-template-columns: 1fr; }
@@ -866,3 +851,24 @@ html.pt-open .pt-mark { opacity: 0; scale: 0.9; transition: opacity 0.3s, scale 
   .dish .dish-p { padding-right: 18px; } /* + buttons clear the calculator tab */
 }
 @media (max-width: 767px) { .extras .pl li { padding-right: 16px; } }
+
+/* Hero walk-in: scrolling walks you from the street, through the door, into the dining room (frames from a walk-in video) */
+.walk-frame { aspect-ratio: 3 / 4; width: min(54svh, 500px); max-width: none; } /* its picture layers are absolute, so it needs its own width */
+.walk-frame img, .walk-frame canvas { position: absolute; inset: 12px; width: calc(100% - 24px); height: calc(100% - 24px); object-fit: cover; }
+.walk-frame canvas { box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55); }
+.walk-frame figcaption { position: absolute; left: 0; right: 0; top: 100%; display: grid; padding-top: 14px; }
+.walk-frame figcaption > span { grid-area: 1 / 1; transition: opacity 0.5s var(--ease); }
+.walk-in, .walked .walk-hint { opacity: 0; }
+.walked .walk-in { opacity: 1; }
+.walk-hint::after { content: " \2193"; }
+.walk-frame figcaption { display: none; } .walk-live figcaption { display: grid; } /* the hint only shows when the walk really plays */
+@media (max-width: 767px) {
+  /* phones: the walk-in fills the whole first screen, edge to edge; the name and buttons follow right under it */
+  .hero { padding-top: calc(100svh - var(--top-h) + 36px); }
+  .walk-frame { position: absolute; top: 0; left: 0; right: 0; width: auto; height: calc(100svh - var(--top-h)); justify-self: stretch; align-self: start; margin: 0; max-width: none; aspect-ratio: auto; rotate: 0deg; padding: 0; border-radius: 0; box-shadow: none; }
+  .walk-frame::after { inset: 0; border: 0; z-index: 1; background: linear-gradient(to bottom, rgba(20, 13, 9, 0) 55%, rgba(20, 13, 9, 0.75) 88%, #140d09); }
+  .walk-frame img, .walk-frame canvas { inset: 0; width: 100%; height: 100%; box-shadow: none; }
+  .walk-frame figcaption { top: auto; bottom: 28px; z-index: 2; justify-items: center; padding: 0; font-size: 15px; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.7); }
+  .walk-in { font: 400 30px/1.1 var(--serif); text-align: center; padding: 0 24px; }
+  .hero .cue { display: none; }
+}
