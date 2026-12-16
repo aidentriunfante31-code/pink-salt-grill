@@ -374,38 +374,15 @@
     const views = $$("img", tour);
     const labels = ["Entrance", "Dining room", "Side tables", "Back seating"];
     const nav = $(".tour-nav", tour);
-    const video = $("video", tour);
-    const [prev, next] = $$("button", nav);
     nav.hidden = false;
     let index = 0;
-    let moving = false;
     const step = delta => {
-      const target = index + delta;
-      if (moving || !views[target]) return;
-      moving = true;
-      const finish = () => {
-        if (!moving) return;
-        clearTimeout(timeout);
-        video.onended = video.onerror = video.onplaying = null;
-        video.pause();
-        video.hidden = true;
-        views[index].hidden = true;
-        index = target;
-        views[index].hidden = false;
-        prev.setAttribute("aria-disabled", index === 0);
-        next.setAttribute("aria-disabled", index === views.length - 1);
-        $("span", nav).textContent = (index + 1) + " / " + views.length + " \u00b7 " + labels[index];
-        moving = false;
-      };
-      const timeout = setTimeout(finish, 7500);
-      if (reduce) return finish();
-      video.onplaying = () => { video.hidden = false; };
-      video.onended = video.onerror = finish;
-      video.src = "assets/tour/" + index + target + ".mp4";
-      video.play().catch(finish);
+      views[index].hidden = true;
+      index = (index + delta + views.length) % views.length;
+      views[index].hidden = false;
+      $("span", nav).textContent = (index + 1) + " / " + views.length + " \u00b7 " + labels[index];
     };
-    prev.onclick = () => step(-1);
-    next.onclick = () => step(1);
+    $$("button", nav).forEach((button, i) => button.onclick = () => step(i ? 1 : -1));
     tour.addEventListener("keydown", e => {
       if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
         e.preventDefault();
