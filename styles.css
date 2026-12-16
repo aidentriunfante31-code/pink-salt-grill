@@ -123,9 +123,23 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
 .hero {
   position: relative; display: grid; grid-template-columns: 1fr auto; gap: 4vw;
   align-items: center; padding: 36px 10vw 72px; min-height: calc(100svh - var(--top-h));
-  background: radial-gradient(ellipse at 80% 38%, #593620, var(--night) 66%); color: var(--on-night);
+  overflow: hidden;
+  background:
+    radial-gradient(40% 55% at 22% 18%, rgba(240, 168, 90, 0.2), transparent 70%),
+    radial-gradient(30% 45% at 58% 8%, rgba(240, 168, 90, 0.16), transparent 70%),
+    radial-gradient(60% 60% at 80% 90%, rgba(194, 42, 116, 0.12), transparent 70%),
+    var(--night);
+  color: var(--on-night);
 }
-.hero-copy { display: grid; gap: 18px; justify-items: start; min-width: 0; }
+.lamps { position: absolute; inset: 0 0 auto 0; height: clamp(112px, 21svh, 210px); pointer-events: none; }
+.lamp { position: absolute; top: -8px; aspect-ratio: 120/230; transform-origin: 50% 0; animation: sway 7s ease-in-out infinite alternate; }
+.lamp svg { width: 100%; height: 100%; overflow: visible; }
+.lamp::after { content: ""; position: absolute; left: 50%; top: 78%; width: 260%; aspect-ratio: 1; translate: -50% -30%; background: radial-gradient(closest-side, rgba(255, 196, 120, 0.3), rgba(255, 170, 90, 0.08) 55%, transparent); pointer-events: none; }
+.l1 { left: 9%; height: 71%; }
+.l2 { left: 36%; height: 100%; animation-duration: 9s; animation-delay: -3s; }
+.l3 { left: 50%; height: 57%; animation-duration: 8s; animation-delay: -5s; }
+@keyframes sway { from { rotate: -1.6deg; } to { rotate: 1.6deg; } }
+.hero-copy { position: relative; padding-top: clamp(76px, 17svh, 174px); display: grid; gap: 18px; justify-items: start; min-width: 0; }
 .hero .wm-xl { font-size: min(9vw, 16svh); letter-spacing: -.045em; line-height: .92; }
 .wm-xl .wm-3 { display: block; }
 .tour { position: relative; width: min(34vw, 42svh, 540px); aspect-ratio: 9/16; }
@@ -140,8 +154,11 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
 @media (max-width: 1050px) { .hero { padding-inline: var(--pad); } }
 @media (max-width: 767px) {
   .hero { grid-template-columns: 1fr; justify-items: center; gap: 38px; padding: 18px var(--pad) 40px; }
-  .tour { order: -1; width: min(100%, max(280px, 45svh)); }
-  .hero-copy { width: 100%; gap: 14px; }
+  .lamps { height: 130px; }
+  .l2 { left: 43%; }
+  .l3 { left: 80%; }
+  .tour { width: min(100%, max(280px, 45svh)); }
+  .hero-copy { padding-top: 105px; width: 100%; gap: 14px; }
   .hero .wm-xl { font-size: min(11.5vw, 72px); }
   .hero .wm-3 { display: inline; }
   .hero .cue { display: none; }
