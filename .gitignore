@@ -3,6 +3,9 @@
 !/.nojekyll
 !/index.html
 !/404.html
+!/CNAME
+!/robots.txt
+!/sitemap.xml
 !/styles.css
 !/app.js
 !/assets/
