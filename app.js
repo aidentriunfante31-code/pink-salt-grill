@@ -369,36 +369,6 @@
     });
   }
 
-  const tour = $(".tour");
-  if (tour) {
-    const views = $$("img", tour);
-    const labels = ["Entrance", "Dining room", "Side tables", "Back seating"];
-    const nav = $(".tour-nav", tour);
-    nav.hidden = false;
-    let index = 0;
-    const step = delta => {
-      views[index].hidden = true;
-      index = (index + delta + views.length) % views.length;
-      views[index].hidden = false;
-      $("span", nav).textContent = (index + 1) + " / " + views.length + " \u00b7 " + labels[index];
-    };
-    $$("button", nav).forEach((button, i) => button.onclick = () => step(i ? 1 : -1));
-    tour.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-        e.preventDefault();
-        step(e.key === "ArrowRight" ? 1 : -1);
-      }
-    });
-    let start;
-    tour.addEventListener("touchstart", e => { start = e.touches.length === 1 ? e.touches[0] : null; }, { passive: true });
-    tour.addEventListener("touchend", e => {
-      if (!start) return;
-      const dx = e.changedTouches[0].clientX - start.clientX;
-      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - start.clientY)) step(dx < 0 ? 1 : -1);
-      start = null;
-    });
-  }
-
   /* ---------- Motion: smooth scroll (wheel and touch) and scroll-driven scenes ---------- */
   const gsap = window.gsap, ST = window.ScrollTrigger;
   let lenis = null;

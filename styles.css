@@ -142,21 +142,21 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
 .hero-copy { position: relative; padding-top: clamp(76px, 17svh, 174px); display: grid; gap: 18px; justify-items: start; min-width: 0; }
 .hero .wm-xl { font-size: min(9vw, 16svh); letter-spacing: -.045em; line-height: .92; }
 .wm-xl .wm-3 { display: block; }
-.tour { position: relative; width: min(34vw, 42svh, 540px); aspect-ratio: 9/16; }
-.tour img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.tour-nav { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between;
-  background: linear-gradient(transparent, #110a05eb); padding: 38px 12px 10px; font: 600 15px var(--sans); color: white; }
-.tour-nav button { background: transparent; border: 0; color: white; display: grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
-.tour-nav svg { width: 23px; height: 23px; filter: drop-shadow(0 1px 3px black); }
-.tour-nav button:first-child svg { rotate: 180deg; }
-.tour-nav button:hover { color: var(--pink-hi); }
+/* Pancit Malabon in the gold frame, a dish at two of its corners */
+.hero-art { position: relative; width: min(34vw, 56svh, 480px); margin-right: 2vw; }
+.hero-frame { rotate: -3deg; box-shadow: 0 50px 80px -30px rgba(0, 0, 0, 0.8); }
+.hero-frame img { aspect-ratio: 3 / 4; height: auto; display: block; }
+.hero-frame figcaption { text-align: right; }
+.hero-plate { position: absolute; height: auto; filter: drop-shadow(0 18px 20px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+.hp-sisig { width: 44%; left: -21%; bottom: -7%; }
+.hp-skewers { width: 27%; right: -12%; top: -6%; rotate: 14deg; }
 @media (max-width: 1050px) { .hero { padding-inline: var(--pad); } }
 @media (max-width: 767px) {
   .hero { grid-template-columns: 1fr; justify-items: center; gap: 38px; padding: 18px var(--pad) 40px; }
   .lamps { height: 130px; }
   .l2 { left: 43%; }
   .l3 { left: 80%; }
-  .tour { width: min(100%, max(280px, 45svh)); }
+  .hero-art { width: min(74%, 400px); margin: 14px 0 26px; }
   .hero-copy { padding-top: 105px; width: 100%; gap: 14px; }
   .hero .wm-xl { font-size: min(11.5vw, 72px); }
   .hero .wm-3 { display: inline; }
@@ -240,11 +240,11 @@ html { scrollbar-color: var(--wood-2) var(--wall-2); }
 .hang { display: grid; gap: 14px; }
 .hang .frame { aspect-ratio: var(--ar, 4 / 3); }
 .g-a { grid-column: 1 / 6; --ar: 16 / 10; margin-top: 30px; }
-.g-b { grid-column: 6 / 9; grid-row: span 2; --ar: 3 / 4; }
+.g-b { grid-column: 6 / 9; --ar: 3 / 4; }
 .g-c { grid-column: 9 / 13; --ar: 1 / 1; margin-top: 70px; }
 .g-d { grid-column: 2 / 6; --ar: 4 / 3; }
 .g-e { grid-column: 9 / 12; --ar: 5 / 4; margin-top: -10px; }
-.g-f { grid-column: 1 / 5; --ar: 16 / 10; grid-row: 3; margin-top: -40px; }
+.g-f { grid-column: 6 / 9; --ar: 1 / 1; grid-row: 2; }
 .label { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; font-size: 15px; color: var(--ink-2); padding: 0 4px; }
 .label b { font: 400 22px/1.2 var(--serif); color: var(--ink); grid-column: 1 / -1; order: -1; }
 .label b .st { margin-left: 0; }
